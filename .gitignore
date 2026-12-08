@@ -1,0 +1,15 @@
+# Raw recordings are too large for GitHub (>100 MB) — see README for download
+data/*.mat
+
+# Personal scratch / old versions (kept locally, not published)
+archive/
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
