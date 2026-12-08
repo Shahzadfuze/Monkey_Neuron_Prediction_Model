@@ -1,4 +1,4 @@
-# Decoding Cursor Movement from Motor-Cortex Spikes
+# Monkey_Neuron_Prediction_Model
 
 Final project for Graduate Probability. Using about 300 neurons recorded from a monkey's motor cortex, it compares three decoders that predict cursor **position, velocity and acceleration**:
 
