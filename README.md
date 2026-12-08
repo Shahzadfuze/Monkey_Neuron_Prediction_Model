@@ -53,6 +53,12 @@ jupyter lab notebooks/02_decoders.ipynb
 
 Note: the Wiener-filter lag sweep builds large design matrices (about 1.3 GB at L = 10 and 3.9 GB at L = 30), so expect it to be the slowest cell.
 
+
+## Future Improvements 
+
+- I would like to come back and add a ridge regression and find a good enough alpha to see if I can get it as good enough as the linear Kalman Filter
+- Do a unscented Kalman Filter 
+
 ## References
 
 - O'Doherty, J. E., Cardoso, M. M. B., Makin, J. G., & Sabes, P. N. (2020). Nonhuman primate reaching with multichannel sensorimotor cortex electrophysiology. Zenodo. doi:10.5281/zenodo.583331
@@ -62,3 +68,5 @@ Note: the Wiener-filter lag sweep builds large design matrices (about 1.3 GB at 
 ## License
 
 Code is released under the [MIT License](LICENSE). The recordings in `data/` belong to their original authors; see the dataset for its terms.
+
+
