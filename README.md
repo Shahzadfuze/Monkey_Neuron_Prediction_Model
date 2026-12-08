@@ -19,7 +19,13 @@ The results are checked against the published reference numbers from Makin et al
 | **Kalman** | **0.670** | **0.731** | 0.474 | 0.525 |
 | UKF (reference only) | 0.736 | 0.804 | 0.633 | 0.696 |
 
+![Decoder comparison against the reference](docs/figures/decoder_comparison.png)
+
 The Kalman filter wins on position because neurons mainly encode *velocity*, and its state-transition model integrates velocity into position. A synthetic test with velocity-only neurons confirms this. See [docs/WRITEUP.md](docs/WRITEUP.md) for the full explanation, the 10 stress tests and the known pitfalls.
+
+![Predicted vs. true kinematics](docs/figures/predicted_vs_true.png)
+
+*Predicted vs. true cursor kinematics on 15 s of test data. Regression (blue) is jittery, Wiener (green) is smoother, and Kalman (orange) tracks position best.*
 
 ## Repository layout
 
@@ -31,7 +37,8 @@ The Kalman filter wins on position because neurons mainly encode *velocity*, and
 │   ├── refh_results.csv            # reference r² values (Makin et al. 2018)
 │   └── *.mat                       # raw recordings: download separately (see below)
 ├── docs/
-│   └── WRITEUP.md                  # detailed writeup of methods and findings
+│   ├── WRITEUP.md                  # detailed writeup of methods and findings
+│   └── figures/                    # plots exported from the notebooks
 ├── requirements.txt
 └── LICENSE
 ```

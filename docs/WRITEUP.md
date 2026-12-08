@@ -26,14 +26,22 @@ Two facts shape everything below:
    - 0 is no better than always guessing the average.
    - **Negative is worse than guessing the average.**
 
+![Spike raster and cursor position](figures/raster_and_cursor.png)
+
+*Figure 1. Ten seconds of binned spikes from all 315 neurons (top) and the cursor position (bottom). Bursts of population activity line up with cursor movements.*
+
 ---
 
 ## 3. The three decoders
 
+![Predicted vs. true kinematics](figures/predicted_vs_true.png)
+
+*Figure 2. 15 s of the test set: true kinematics (black) against regression (blue), Wiener (green) and Kalman (orange).*
+
 ### Linear regression: "what does this one bin of spikes say?"
 `pos[t] = b0 + Σ bᵢ · spikesᵢ[t]`
 
-It fits one weight per neuron and uses only the current 16 ms bin. That's too little evidence, so predictions are very jittery (the blue line in the plots). Position r² is about 0.1.
+It fits one weight per neuron and uses only the current 16 ms bin. That's too little evidence, so predictions are very jittery (the blue line in Figure 2). Position r² is about 0.1.
 
 ### Wiener filter: "what do the last 160 ms of spikes say?"
 It's the same regression, except each neuron contributes its last L = 10 bins, giving 315 × 10 = 3,150 features.
@@ -72,6 +80,10 @@ Each bin it:
 
 **Implementation note:** the notebook uses the textbook update with the numerically stable *Joseph form* for P. It solves a 315×315 system every bin, which takes a few seconds over the test set. An equivalent *information form* only inverts 6×6 matrices; test T3 confirms the two agree to 1e-11. The gain settles to a steady value within about 50 bins (< 1 s).
 
+![Kalman gain over the first test bins](figures/kalman_gain.png)
+
+*Figure 3. Norm of the Kalman gain over the first 300 test bins.*
+
 ---
 
 ## 4. Results (session `indy_20160407_02`, test r²)
@@ -82,6 +94,10 @@ Each bin it:
 | Wiener, L = 10 | 0.260 | 0.370 | 0.454 | 0.575 |
 | Kalman (ours / reference) | 0.670 / 0.659 | 0.731 / 0.724 | 0.474 / 0.472 | 0.525 / 0.523 |
 | UKF (reference only) | 0.736 | 0.804 | 0.633 | 0.696 |
+
+![Decoder comparison against the reference](figures/decoder_comparison.png)
+
+*Figure 4. Test r² for each decoder; hatched bars are the reference values from `data/refh_results.csv`.*
 
 On session 2 (`indy_20161027_03`), **posx is negative** for every linear decoder, in both our results and the reference's (regression −0.35 vs. −0.33; Kalman −0.14 vs. −0.35).
 
